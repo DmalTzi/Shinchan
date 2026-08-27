@@ -1,7 +1,6 @@
 import java.awt.*;
 import java.awt.image.*;
 import java.util.*;
-import javax.swing.*;
 
 public class GraphicsSwing {
 	public void midpointEllipse(Graphics g, int xc, int yc, int a, int b) {
