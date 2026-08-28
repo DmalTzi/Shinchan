@@ -46,14 +46,14 @@ public class Shinchan extends JPanel implements Runnable {
         frame.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         frame.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         background(frame);
-
+        // air(frame);
         switch (frameIndex) {
-            case 0 -> stand(frame);
-            case 1 -> air(frame);
-            case 2 -> stand(frame);
-            case 3 -> bow(frame);
-            case 4 -> right(frame);
-            case 5 -> left(frame);
+        case 0 -> stand(frame);
+        case 1 -> air(frame);
+        case 2 -> stand(frame);
+        case 3 -> bow(frame);
+        case 4 -> right(frame);
+        case 5 -> left(frame);
         }
         frame.dispose();
         graphics.drawImage(image, 0, 0, getWidth(), getHeight(), null);
@@ -111,48 +111,24 @@ public class Shinchan extends JPanel implements Runnable {
     }
 
     private void stand(Graphics2D g) {
-        drawRaisedArms(g, 0, 0, 0);
-        drawEars(g, 160, 437, 253, 22, 22);
-        drawLegs(g, 0, 0, -8);
-        drawShirt(g, 0, 0);
+        drawRaisedArms(g, 0, 30, -10);
+        drawEars(g, 160, 440, 253 + 10, 22, 30);
+        drawLegs(g, 2, 0, -14);
+        drawShirt(g, 0, 12);
 
-        int[] headX = { 300, 276, 252, 228, 207, 189, 175, 165, 160, 160, 165, 175, 189, 207,
-                228, 252, 276, 300, 324, 348, 372, 393, 411, 425, 435, 440, 440, 435, 425,
-                411, 393, 372, 348, 324 };
-        int[] headY = { 123 + 30, 124 + 30, 127 + 30, 133 + 30, 143 + 30, 157 + 30, 173 + 30, 194 + 30, 217 + 30,
-                240 + 30, 263 + 30, 281 + 30, 293 + 30, 298 + 30,
-                299 + 30, 299 + 30, 299 + 30, 299 + 30, 299 + 30, 299 + 30, 298 + 30, 293 + 30, 281 + 30, 263 + 30,
-                240 + 30, 217 + 30, 194 + 30, 173 + 30, 157 + 30,
-                143 + 30, 133 + 30, 127 + 30, 124 + 30, 123 + 30 };
-        for (int i = 0; i < headX.length; i++) {
-            headX[i] = 300 + (headX[i] - 300) * 106 / 100;
-            headY[i] = 210 + (headY[i] - 210) * 108 / 100;
-        }
-        drawFilledShape(g, headX, headY, hair, outline);
+        drawHead(g, 300, 243 + 10, 148 - 20, 95);
 
         drawShorts(g, 0, 0, 0);
-        drawFeet(g, 0, 0, -7);
+        drawFeet(g, 2, 0, -14);
     }
 
     private void left(Graphics2D g) {
-        drawRaisedArms(g, 0, 54, 6);
-        drawLegs(g, -8, 0, -13);
-        drawShirt(g, 0, 0);
+        drawRaisedArms(g, 0, 54, 0);
+        drawLegs(g, 2, 0, -14);
+        drawShirt(g, 0, 24);
         // drawHead(g, 300, 258, 130, 89);
-        drawEars(g, 157, 443, 247, 23, 34);
-        int[] headX = { 300, 276, 252, 228, 207, 189, 175, 165, 160, 160, 165, 175, 189, 207,
-                228, 252, 276, 300, 324, 348, 372, 393, 411, 425, 435, 440, 440, 435, 425,
-                411, 393, 372, 348, 324 };
-        int[] headY = { 123 + 45, 124 + 45, 127 + 45, 133 + 45, 143 + 45, 157 + 45, 173 + 45, 194 + 45, 217 + 45,
-                240 + 45, 263 + 45, 281 + 45, 293 + 45, 298 + 45,
-                299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 298 + 45, 293 + 45, 281 + 45, 263 + 45,
-                240 + 45, 217 + 45, 194 + 45, 173 + 45, 157 + 45,
-                143 + 45, 133 + 45, 127 + 45, 124 + 45, 123 + 45 };
-        for (int i = 0; i < headX.length; i++) {
-            headX[i] = 300 + (headX[i] - 300) * 106 / 100;
-            headY[i] = 210 + (headY[i] - 210) * 108 / 100;
-        }
-        drawFilledShape(g, headX, headY, hair, outline);
+        drawEars(g, 160, 440, 270 + 20, 22, 30);
+        drawHead(g, 300, 260 + 20, 148 - 20, 95);
 
         // drawShirt(g, -4, 32);
         int[] xs = { 307, 291, 272, 251, 229, 209, 190, 175, 164, 158, 159, 166, 178, 194,
@@ -166,27 +142,15 @@ public class Shinchan extends JPanel implements Runnable {
         g.setColor(outline);
         outlinePolygon(g, xs, ys);
         drawCurve(g, 305, 353, 316, 368, 318, 384, 315, 398);
-        drawFeet(g, -7, 0, -9);
+        drawFeet(g, 2, 0, -14);
     }
 
     private void right(Graphics2D g) {
-        drawRaisedArms(g, 2, 24, -8);
+        drawRaisedArms(g, 0, 50, -10);
         drawLegs(g, 2, 0, -14);
-        drawShirt(g, 0, 0);
-        drawEars(g, 157, 443, 247, 23, 34);
-        int[] headX = { 300, 276, 252, 228, 207, 189, 175, 165, 160, 160, 165, 175, 189, 207,
-                228, 252, 276, 300, 324, 348, 372, 393, 411, 425, 435, 440, 440, 435, 425,
-                411, 393, 372, 348, 324 };
-        int[] headY = { 123 + 45, 124 + 45, 127 + 45, 133 + 45, 143 + 45, 157 + 45, 173 + 45, 194 + 45, 217 + 45,
-                240 + 45, 263 + 45, 281 + 45, 293 + 45, 298 + 45,
-                299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 298 + 45, 293 + 45, 281 + 45, 263 + 45,
-                240 + 45, 217 + 45, 194 + 45, 173 + 45, 157 + 45,
-                143 + 45, 133 + 45, 127 + 45, 124 + 45, 123 + 45 };
-        for (int i = 0; i < headX.length; i++) {
-            headX[i] = 300 + (headX[i] - 300) * 106 / 100;
-            headY[i] = 210 + (headY[i] - 210) * 108 / 100;
-        }
-        drawFilledShape(g, headX, headY, hair, outline);
+        drawShirt(g, 0, 12);
+        drawEars(g, 160, 440, 270, 22, 34);
+        drawHead(g, 300, 260 + 10, 148 - 20, 95);
         // drawShirt(g, 4, 12);
         int[] xs = { 293, 309, 328, 349, 371, 391, 410, 425, 436, 442, 441, 434, 422, 406,
                 387, 364, 341, 321, 307, 300, 293, 283, 268, 249, 227, 207, 194, 188,
@@ -204,30 +168,18 @@ public class Shinchan extends JPanel implements Runnable {
 
     private void bow(Graphics2D g) {
         drawRaisedArms(g, 0, 50, -12);
-        drawEars(g, 162, 423, 306, 22, 31);
-        drawLegs(g, -2, 12, -15);
-        int[] shirtX = { 184, 216, 250, 300, 350, 384, 416, 402, 372, 336, 300, 264, 228, 198 };
-        int[] shirtY = { 342, 336, 333, 334, 333, 336, 342, 367, 388, 399, 402, 399, 388, 367 };
+        drawEars(g, 160, 440, 270, 22, 31);
+        drawLegs(g, 2, 0, -14);
+        int[] shirtX = roundedTrapezoidX(198, 402, 230, 370);
+        int[] shirtY = offset(roundedTrapezoidY(323, 410), 12);
 
-        int[] headX = { 300, 276, 252, 228, 207, 189, 175, 165, 160, 160, 165, 175, 189, 207,
-                228, 252, 276, 300, 324, 348, 372, 393, 411, 425, 435, 440, 440, 435, 425,
-                411, 393, 372, 348, 324 };
-        int[] headY = { 123 + 45, 124 + 45, 127 + 45, 133 + 45, 143 + 45, 157 + 45, 173 + 45, 194 + 45, 217 + 45,
-                240 + 45, 263 + 45, 281 + 45, 293 + 45, 298 + 45,
-                299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 299 + 45, 298 + 45, 293 + 45, 281 + 45, 263 + 45,
-                240 + 45, 217 + 45, 194 + 45, 173 + 45, 157 + 45,
-                143 + 45, 133 + 45, 127 + 45, 124 + 45, 123 + 45 };
-        for (int i = 0; i < headX.length; i++) {
-            headX[i] = 300 + (headX[i] - 300) * 106 / 100;
-            headY[i] = 210 + (headY[i] - 210) * 108 / 100;
-        }
-        drawFilledShape(g, headX, headY, hair, outline);
+        drawHead(g, 300, 260 + 10, 148 - 20, 95);
 
         drawFilledShape(g, shirtX, shirtY, shirt, outline);
         int[] shirtShadowX = { 176, 205, 240, 275, 300, 325, 360, 395, 424,
                 410, 378, 340, 300, 260, 222, 190 };
-        int[] shirtShadowY = { 356, 369, 385, 396, 399, 396, 385, 369, 356,
-                387, 399, 405, 408, 405, 399, 387 };
+        int[] shirtShadowY = offset(new int[] { 356, 369, 385, 396, 399, 396, 385, 369, 356,
+                387, 399, 405, 408, 405, 399, 387 }, 12);
         drawClippedShape(g, shirtShadowX, shirtShadowY, shirtX, shirtY, shirtShadow);
         g.setColor(outline);
         outlinePolygon(g, shirtX, shirtY);
@@ -241,32 +193,23 @@ public class Shinchan extends JPanel implements Runnable {
         drawShortsShadow(g, 0, 0, 0, shortsX, shortsY);
         g.setColor(outline);
         outlinePolygon(g, shortsX, shortsY);
-        drawLine(g, 300, 341, 300, 374);
-        drawLine(g, 300, 456, 300, 489);
-        drawFeet(g, -3, 2, -29);
+        drawCurve(g, 300, 341, 294, 350, 294, 365, 300, 374);
+        drawCurve(g, 300, 456, 306, 465, 306, 480, 300, 489);
+        drawFeet(g, 2, 0, -15);
     }
 
     private void air(Graphics2D g) {
         drawAirLegs(g);
-        drawEars(g, 157, 443, 247, 23, 34);
-        int[] headX = { 300, 276, 252, 228, 207, 189, 175, 165, 160, 160, 165, 175, 189, 207,
-                228, 252, 276, 300, 324, 348, 372, 393, 411, 425, 435, 440, 440, 435, 425,
-                411, 393, 372, 348, 324 };
-        int[] headY = { 123, 124, 127, 133, 143, 157, 173, 194, 217, 240, 263, 281, 293, 298,
-                299, 299, 299, 299, 299, 299, 298, 293, 281, 263, 240, 217, 194, 173, 157,
-                143, 133, 127, 124, 123 };
-        for (int i = 0; i < headX.length; i++) {
-            headX[i] = 300 + (headX[i] - 300) * 106 / 100;
-            headY[i] = 210 + (headY[i] - 210) * 108 / 100;
-        }
-        drawFilledShape(g, headX, headY, hair, outline);
-        int[] leftSleeveX = { 200, 184, 167, 149, 131, 113, 96, 86, 82, 85, 94, 105, 128, 152, 176, 194, 202 };
-        int[] leftSleeveY = { 289, 284, 277, 269, 261, 252, 245, 245, 252, 264, 278, 284, 302, 322, 333, 320, 289 };
+
+        drawEars(g, 160, 440, 221, 23, 34);
+        drawHead(g, 300, 211 + 10, 148 - 20, 100);
+        int[] leftSleeveX = { 200, 190, 155, 123, 105, 95, 87, 90, 102, 135, 170, 194 };
+        int[] leftSleeveY = { 289, 286, 273, 257, 250, 247, 252, 264, 280, 295, 305, 320 };
         int[] rightSleeveX = mirror(leftSleeveX, 300);
         drawFilledShape(g, leftSleeveX, leftSleeveY, shirt, outline);
         drawFilledShape(g, rightSleeveX, leftSleeveY, shirt, outline);
-        int[] leftSleeveShadowX = { 86, 94, 110, 130, 152, 176, 194, 186, 166, 145, 122, 103 };
-        int[] leftSleeveShadowY = { 258, 274, 289, 304, 321, 331, 318, 309, 296, 282, 268, 254 };
+        int[] leftSleeveShadowX = { 101, 108, 120, 135, 155, 174, 187, 180, 164, 145, 125, 112 };
+        int[] leftSleeveShadowY = offset(new int[] { 258, 274, 289, 304, 321, 331, 318, 309, 296, 282, 268, 254 }, 12);
         drawClippedShape(g, leftSleeveShadowX, leftSleeveShadowY,
                 leftSleeveX, leftSleeveY, shirtShadow);
         drawClippedShape(g, mirror(leftSleeveShadowX, 300), leftSleeveShadowY,
@@ -274,14 +217,14 @@ public class Shinchan extends JPanel implements Runnable {
         g.setColor(outline);
         outlinePolygon(g, leftSleeveX, leftSleeveY);
         outlinePolygon(g, rightSleeveX, leftSleeveY);
-        int[] leftHandX = { 95, 91, 89, 89, 90, 92, 90, 88, 84, 79, 75, 73, 73, 75, 79, 84, 89, 94, 97, 98 };
-        int[] leftHandY = { 246, 245, 242, 237, 232, 227, 222, 216, 211, 208, 208, 211, 217, 224, 232, 242, 250, 257,
-                259, 254 };
+        int[] leftHandX = { 101, 105, 107, 108, 106, 103, 98, 93, 88, 84, 81, 80, 81, 84, 88, 92, 97, 101, 104, 105 };
+        int[] leftHandY = { 253, 247, 241, 235, 231, 228, 230, 234, 240, 247, 255, 262, 269, 275, 279, 281, 279, 275,
+                269, 262 };
         int[] rightHandX = mirror(leftHandX, 300);
         drawFilledShape(g, leftHandX, leftHandY, skin, outline);
         drawFilledShape(g, rightHandX, leftHandY, skin, outline);
-        int[] leftHandShadowX = { 75, 79, 85, 91, 96, 97, 93, 87, 81, 77 };
-        int[] leftHandShadowY = { 232, 241, 249, 255, 256, 251, 257, 258, 252, 243 };
+        int[] leftHandShadowX = { 93, 97, 103, 109, 114, 115, 111, 105, 99, 95 };
+        int[] leftHandShadowY = { 244, 253, 261, 267, 268, 263, 269, 270, 264, 255 };
         drawClippedShape(g, leftHandShadowX, leftHandShadowY,
                 leftHandX, leftHandY, skinShadow);
         drawClippedShape(g, mirror(leftHandShadowX, 300), leftHandShadowY,
@@ -296,34 +239,22 @@ public class Shinchan extends JPanel implements Runnable {
                 456, 439, 447, 452, 447, 439, 456, 471, 469, 454, 430, 399, 366, 337, 311,
                 289, 275, 270, 274 };
         drawFilledShape(g, shortsX, shortsY, shorts, outline);
-        int[] shadowX = { 95, 120, 155, 190, 222, 248, 270, 300, 330, 352, 378, 410, 445, 480,
-                505, 490, 450, 408, 370, 340, 318, 300, 282, 260, 230, 192, 150, 110 };
-        int[] shadowY = { 386, 413, 442, 460, 463, 451, 432, 448, 432, 451, 463, 460, 442, 413,
-                386, 438, 460, 472, 478, 470, 458, 466, 458, 470, 478, 472, 460, 438 };
+        int[] shadowX = { 90, 115, 145, 180, 215, 245, 270, 288, 300, 312, 330, 355, 385, 420,
+                455, 485, 510, 510, 90 };
+        int[] shadowY = { 386, 409, 430, 447, 457, 460, 455, 444, 430, 444, 455, 460, 457, 447,
+                430, 409, 386, 520, 520 };
         drawClippedShape(g, shadowX, shadowY, shortsX, shortsY, shortsShadow);
         g.setColor(outline);
         outlinePolygon(g, shortsX, shortsY);
-        drawLine(g, 300, 292, 300, 321);
+        drawCurve(g, 300, 292, 294, 301, 294, 312, 300, 321);
     }
 
     private void drawRaisedArms(Graphics2D g, int dx, int dy, int spread) {
-        int[] leftHandX = offset(new int[] { 104, 96, 92, 93, 99, 107, 115, 119, 117, 111 }, dx - spread);
-        int[] leftHandY = offset(new int[] { 277, 273, 265, 255, 247, 246, 252, 262, 272, 279 }, dy);
-        int[] rightHandX = mirror(leftHandX, 300 + dx);
-        int[] rightHandY = leftHandY.clone();
-        drawFilledShape(g, leftHandX, leftHandY, skin, outline);
-        drawFilledShape(g, rightHandX, rightHandY, skin, outline);
-        int[] leftHandShadowX = offset(new int[] { 95, 101, 109, 116, 118, 115, 109, 101 }, dx - spread);
-        int[] leftHandShadowY = offset(new int[] { 266, 270, 273, 271, 267, 274, 278, 276 }, dy);
-        drawClippedShape(g, leftHandShadowX, leftHandShadowY,
-                leftHandX, leftHandY, skinShadow);
-        drawClippedShape(g, mirror(leftHandShadowX, 300 + dx), leftHandShadowY,
-                rightHandX, rightHandY, skinShadow);
-        g.setColor(outline);
-        outlinePolygon(g, leftHandX, leftHandY);
-        outlinePolygon(g, rightHandX, rightHandY);
-        int[] leftX = offset(new int[] { 110, 137, 173, 210, 247, 276, 264, 238, 207, 173, 141 }, dx - spread);
-        int[] leftY = offset(new int[] { 265, 275, 292, 312, 329, 344, 371, 366, 351, 329, 300 }, dy);
+        int[] leftX = offset(
+                new int[] { 108, 111, 116, 123, 160, 205, 247, 258, 262, 258, 250, 242, 200, 158, 120, 111, 108 },
+                dx - spread);
+        int[] leftY = offset(
+                new int[] { 263, 257, 254, 258, 273, 294, 313, 320, 329, 338, 343, 340, 321, 301, 280, 276, 270 }, dy);
         int[] rightX = mirror(leftX, 300 + dx);
         int[] rightY = leftY.clone();
         drawFilledShape(g, leftX, leftY, shirt, outline);
@@ -336,6 +267,28 @@ public class Shinchan extends JPanel implements Runnable {
         g.setColor(outline);
         outlinePolygon(g, leftX, leftY);
         outlinePolygon(g, rightX, rightY);
+        int[] leftHandX = offset(
+                new int[] { 106 + 5, 110 + 5, 112 + 5, 113 + 5, 111 + 5, 108, 103 + 5, 98 + 5, 93 + 5, 89 + 5, 86 + 5,
+                        85 + 5, 86 + 5, 89 + 5, 93 + 5, 97 + 5, 102 + 5, 106 + 5, 109 + 5, 110 + 5 },
+                dx - spread);
+        int[] leftHandY = offset(
+                new int[] { 256 + 5, 250 + 5, 244 + 5, 238, 234, 231 + 5, 233 + 5, 237 + 5, 243 + 5, 250 + 5, 258 + 5,
+                        265 + 5, 272 + 5, 278 + 5, 282 + 5, 284 + 5, 282 + 5, 278 + 5,
+                        272 + 5, 265 + 5 },
+                dy - 7);
+        int[] rightHandX = mirror(leftHandX, 300 + dx);
+        int[] rightHandY = leftHandY.clone();
+        drawFilledShape(g, leftHandX, leftHandY, skin, outline);
+        drawFilledShape(g, rightHandX, rightHandY, skin, outline);
+        int[] leftHandShadowX = offset(new int[] { 98, 102, 108, 114, 119, 120, 116, 110, 104, 100 }, dx - spread);
+        int[] leftHandShadowY = offset(new int[] { 247, 256, 264, 270, 271, 266, 272, 273, 267, 258 }, dy);
+        drawClippedShape(g, leftHandShadowX, leftHandShadowY,
+                leftHandX, leftHandY, skinShadow);
+        drawClippedShape(g, mirror(leftHandShadowX, 300 + dx), leftHandShadowY,
+                rightHandX, rightHandY, skinShadow);
+        g.setColor(outline);
+        outlinePolygon(g, leftHandX, leftHandY);
+        outlinePolygon(g, rightHandX, rightHandY);
     }
 
     private void drawEars(Graphics2D g, int leftCenter, int rightCenter, int centerY, int radiusX, int radiusY) {
@@ -376,10 +329,8 @@ public class Shinchan extends JPanel implements Runnable {
     }
 
     private void drawShirt(Graphics2D g, int dx, int dy) {
-        int[] xs = offset(new int[] { 180, 202, 229, 258, 283, 300, 317, 342, 371, 398, 420,
-                413, 400, 379, 354, 327, 300, 273, 246, 221, 200, 187 }, dx);
-        int[] ys = offset(new int[] { 318, 315, 313, 315, 319, 324, 319, 315, 313, 315, 318,
-                319, 351, 374, 388, 395, 398, 395, 388, 374, 351, 319 }, dy);
+        int[] xs = offset(roundedTrapezoidX(195, 405, 230, 370), dx);
+        int[] ys = offset(roundedTrapezoidY(303, 410), dy);
         drawFilledShape(g, xs, ys, shirt, outline);
         int[] shadeX = offset(new int[] { 170, 193, 225, 260, 290, 300, 310, 340, 375, 407, 430,
                 420, 392, 360, 325, 300, 275, 240, 208, 180 }, dx);
@@ -388,6 +339,17 @@ public class Shinchan extends JPanel implements Runnable {
         drawClippedShape(g, shadeX, shadeY, xs, ys, shirtShadow);
         g.setColor(outline);
         outlinePolygon(g, xs, ys);
+    }
+
+    private int[] roundedTrapezoidX(int topLeft, int topRight, int bottomLeft, int bottomRight) {
+        return new int[] { topLeft + 12, topRight - 12, topRight - 4, topRight,
+                bottomRight + 5, bottomRight + 2, bottomRight - 8, bottomLeft + 8,
+                bottomLeft - 2, bottomLeft - 5, topLeft, topLeft + 4 };
+    }
+
+    private int[] roundedTrapezoidY(int top, int bottom) {
+        return new int[] { top, top, top + 3, top + 12, bottom - 12, bottom - 4,
+                bottom, bottom, bottom - 4, bottom - 12, top + 12, top + 3 };
     }
 
     private void drawShorts(Graphics2D g, int dx, int dy, int skew) {
@@ -404,7 +366,8 @@ public class Shinchan extends JPanel implements Runnable {
         drawShortsShadow(g, dx, dy, skew, xs, ys);
         g.setColor(outline);
         outlinePolygon(g, xs, ys);
-        drawLine(g, 300 + dx, 366 + dy, 300 + dx, 394 + dy);
+        drawCurve(g, 300 + dx, 366 + dy, 294 + dx, 375 + dy,
+                294 + dx, 385 + dy, 300 + dx, 394 + dy);
     }
 
     private void drawLeanShadow(Graphics2D g, boolean leanRight, int[] shortsX, int[] shortsY) {
@@ -420,12 +383,10 @@ public class Shinchan extends JPanel implements Runnable {
 
     private void drawShortsShadow(Graphics2D g, int dx, int dy, int skew,
             int[] shortsX, int[] shortsY) {
-        int[] xs = offset(new int[] { 165, 180, 195, 205, 218, 230, 241, 250, 257, 262, 268, 276, 288,
-                300, 312, 324, 332, 338, 343, 350, 359, 370, 382, 395, 405, 415,
-                420, 435, 430, 411, 396, 375, 353, 332, 314, 300, 286, 268, 247, 225, 204, 189, 170 }, dx);
-        int[] ys = offset(new int[] { 452, 459, 466, 472, 476, 477, 474, 468, 460, 455, 461, 467, 472,
-                475, 472, 467, 461, 455, 460, 468, 474, 477, 476, 472, 466, 459,
-                466, 452, 480, 481, 485, 487, 486, 482, 487, 482, 486, 487, 485, 481, 475, 480, 470 }, dy);
+        int[] xs = offset(new int[] { 140, 165, 180, 195, 205, 218, 230, 241, 250, 257, 262, 268, 276, 288,
+                300, 312, 324, 332, 338, 343, 350, 359, 370, 382, 395, 405, 415, 420, 435, 460, 460, 140 }, dx);
+        int[] ys = offset(new int[] { 440, 445, 450, 456, 463, 469, 475, 480, 483, 484, 485, 484, 482, 478,
+                470, 478, 482, 484, 485, 484, 483, 480, 475, 469, 463, 456, 450, 445, 440, 440, 520, 520 }, dy);
         for (int i = 0; i < xs.length; i++) {
             xs[i] += (ys[i] - 420) * skew / 100;
         }
@@ -482,13 +443,13 @@ public class Shinchan extends JPanel implements Runnable {
         g.setColor(outline);
         outlinePolygon(g, leftLegX, leftLegY);
         outlinePolygon(g, rightLegX, leftLegY);
-        int[] leftFootX = { 94, 89, 82, 73, 63, 53, 45, 41, 41, 45, 53, 64, 76, 87, 94, 90, 85, 81 };
-        int[] leftFootY = { 409, 404, 397, 389, 381, 375, 372, 375, 383, 395, 408, 421, 433, 439, 440, 432, 421, 414 };
+        int[] leftFootX = { 91, 87, 84, 78, 72, 65, 59, 54, 54, 58, 65, 72, 79, 86, 91, 88, 84, 80 };
+        int[] leftFootY = { 416, 412, 406, 400, 394, 389, 389, 393, 400, 407, 415, 424, 432, 437, 438, 432, 424, 420 };
         int[] rightFootX = mirror(leftFootX, 300);
         drawFilledShape(g, leftFootX, leftFootY, sock, outline);
         drawFilledShape(g, rightFootX, leftFootY, sock, outline);
-        int[] leftFootShadowX = { 44, 52, 63, 75, 86, 93, 89, 80, 69, 57, 49 };
-        int[] leftFootShadowY = { 394, 407, 420, 431, 438, 437, 432, 438, 438, 430, 416 };
+        int[] leftFootShadowX = { 55, 63, 73, 82, 90, 95, 92, 86, 78, 69, 61 };
+        int[] leftFootShadowY = { 407, 417, 426, 434, 437, 436, 432, 436, 436, 430, 421 };
         drawClippedShape(g, leftFootShadowX, leftFootShadowY,
                 leftFootX, leftFootY, sockShadow);
         drawClippedShape(g, mirror(leftFootShadowX, 300), leftFootShadowY,
@@ -731,7 +692,7 @@ public class Shinchan extends JPanel implements Runnable {
                 repaint();
             }
             try {
-                Thread.sleep(10);
+                Thread.sleep(5);
             } catch (InterruptedException exception) {
                 Thread.currentThread().interrupt();
             }
