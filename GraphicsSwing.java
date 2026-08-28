@@ -17,7 +17,7 @@ public class GraphicsSwing {
 
 		int dy = aSquared * y;
 
-		int d = (int)(bSquared - aSquared * b + aSquared / 4);
+		int d = (int) (bSquared - aSquared * b + aSquared / 4);
 
 		while (bSquared * x <= aSquared * y) {
 			plot(g, x + xc, y + yc, 1);
@@ -26,8 +26,8 @@ public class GraphicsSwing {
 			plot(g, -x + xc, -y + yc, 1);
 
 			x++;
-			d =d + twoBSquared * x + bSquared;
-			
+			d = d + twoBSquared * x + bSquared;
+
 			if (d >= 0) {
 				y--;
 				d = d - twoASquared * y;
@@ -38,7 +38,7 @@ public class GraphicsSwing {
 		x = a;
 		y = 0;
 
-		d = (int)(aSquared - bSquared * a + bSquared / 4);
+		d = (int) (aSquared - bSquared * a + bSquared / 4);
 
 		while (bSquared * x >= aSquared * y) {
 			plot(g, x + xc, y + yc, 1);
@@ -48,7 +48,7 @@ public class GraphicsSwing {
 
 			y++;
 			d = d + twoASquared * y + aSquared;
-			
+
 			if (d >= 0) {
 				x--;
 				d = d - twoBSquared * x;
@@ -98,63 +98,68 @@ public class GraphicsSwing {
 		}
 
 		while (!q.isEmpty()) {
-            Point p = q.poll();
-            
-            if (m.getRGB(p.x, p.y + 1) == targetColor.getRGB()) {
-                g2.setColor(replaceColor);
-                q.add(new Point(p.x, p.y + 1));
-                plot(g2, p.x, p.y + 1, 1);
-            }
-            
-            if (m.getRGB(p.x, p.y - 1) == targetColor.getRGB()) {
-                g2.setColor(replaceColor);
-                q.add(new Point(p.x, p.y - 1));
-                plot(g2, p.x, p.y - 1, 1);
-            }
-            
-            if (m.getRGB(p.x + 1, p.y) == targetColor.getRGB()) {
-                g2.setColor(replaceColor);
-                q.add(new Point(p.x + 1, p.y));
-                plot(g2, p.x + 1, p.y, 1);
-            }
-            
-            if (m.getRGB(p.x - 1, p.y) == targetColor.getRGB()) {
-                g2.setColor(replaceColor);
-                q.add(new Point(p.x - 1, p.y));
-                plot(g2, p.x - 1, p.y, 1);
-            }
-        }
+			Point p = q.poll();
+
+			if (m.getRGB(p.x, p.y + 1) == targetColor.getRGB()) {
+				g2.setColor(replaceColor);
+				q.add(new Point(p.x, p.y + 1));
+				plot(g2, p.x, p.y + 1, 1);
+			}
+
+			if (m.getRGB(p.x, p.y - 1) == targetColor.getRGB()) {
+				g2.setColor(replaceColor);
+				q.add(new Point(p.x, p.y - 1));
+				plot(g2, p.x, p.y - 1, 1);
+			}
+
+			if (m.getRGB(p.x + 1, p.y) == targetColor.getRGB()) {
+				g2.setColor(replaceColor);
+				q.add(new Point(p.x + 1, p.y));
+				plot(g2, p.x + 1, p.y, 1);
+			}
+
+			if (m.getRGB(p.x - 1, p.y) == targetColor.getRGB()) {
+				g2.setColor(replaceColor);
+				q.add(new Point(p.x - 1, p.y));
+				plot(g2, p.x - 1, p.y, 1);
+			}
+		}
 
 		return m;
 	}
 
 	public void polygon(Graphics g, int xs[], int ys[], int size) {
 		for (int i = 0; i < size; i++) {
-			bresenhamLine(g, xs[i], ys[i], xs[(i+1)%size], ys[(i+1)%size]);
+			bresenhamLine(g, xs[i], ys[i], xs[(i + 1) % size], ys[(i + 1) % size]);
 		}
 	}
 
-
 	public void bezierCurve(Graphics g, int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4) {
 		int numPoint = 500;
-		double step = 1.0/numPoint;
+		double step = 1.0 / numPoint;
 
 		for (double t = 0; t <= 1; t += step) {
-			int x = (int)(Math.pow(1 - t, 3) * x1 +
+			int x = (int)(
+				Math.pow(1 - t, 3) * x1 +
 				3 * t * Math.pow(1 - t, 2) * x2 +
-				3 * t * t * (1 - t) * x3 + 
-				Math.pow(t, 3) * x4);
-			int y = (int)(Math.pow(1 - t, 3) * x1 +
+				3 * t * t * (1 - t) * x3 +
+				Math.pow(t, 3) * x4
+			);
+
+			int y = (int)(
+				Math.pow(1 - t, 3) * y1 +
 				3 * t * Math.pow(1 - t, 2) * y2 +
-				3 * t * t * (1 - t) * y3 + 
-				Math.pow(t, 3) * y4);
+				3 * t * t * (1 - t) * y3 +
+				Math.pow(t, 3) * y4
+			);
+			
 			plot(g, x, y, 1);
 		}
 	}
 
 	public void multipleLine(Graphics g, int xs[], int ys[], int size) {
 		for (int i = 0; i < size - 1; i++) {
-			bresenhamLine(g, xs[i], ys[i], xs[i+1], ys[i+1]);
+			bresenhamLine(g, xs[i], ys[i], xs[i + 1], ys[i + 1]);
 		}
 	}
 
@@ -182,13 +187,17 @@ public class GraphicsSwing {
 			plot(g, x, y, 1);
 
 			if (D >= 0) {
-				if (isSwap) x += sx;
-				else y += sy;
+				if (isSwap)
+					x += sx;
+				else
+					y += sy;
 				D -= 2 * dx;
 			}
-			
-			if (isSwap) y += sy;
-			else x += sx;
+
+			if (isSwap)
+				y += sy;
+			else
+				x += sx;
 
 			D += 2 * dy;
 		}

@@ -4,10 +4,17 @@ import javax.swing.*;
 
 public class DrawPicture extends JPanel {
         private final BufferedImage image = new BufferedImage(800, 800, BufferedImage.TYPE_INT_RGB);
+        private final BufferedImage nextImage = new BufferedImage(800, 800, BufferedImage.TYPE_INT_RGB);
         private final GraphicsSwing gs = new GraphicsSwing();
+        private int frameNumber;
 
         public DrawPicture() {
                 drawPicture();
+                drawNextFrame();
+                new Timer(500, event -> {
+                        frameNumber = (frameNumber + 1) % 2;
+                        repaint();
+                }).start();
         }
 
         private void drawPicture() {
@@ -96,8 +103,8 @@ public class DrawPicture extends JPanel {
                 gs.polygon(g, earRX, earRY, earRX.length);
                 g.setColor(new Color(95, 58, 40));
                 g.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-                gs.bezierCurve(g, 205, 310, 196, 329, 198, 348, 211, 359);
-                gs.bezierCurve(g, 595, 310, 604, 329, 602, 348, 589, 359);
+                gs.bresenhamLine(g, 203, 320, 208, 349);
+                gs.bresenhamLine(g, 597, 320, 592, 349);
 
                 // Sleeves
                 int[] sleeveLX = {266, 261, 256, 250, 245, 239, 233, 228, 222, 216, 210, 204, 198, 193, 187, 181, 175, 169, 163, 157, 151, 145, 139, 134, 128, 127, 125, 124, 122, 121, 119, 118, 117, 116, 115, 114, 113, 112, 111, 111, 110, 110, 109, 109, 109, 110, 110, 110, 111, 114, 118, 122, 126, 130, 135, 140, 144, 149, 154, 159, 165, 170, 175, 181, 186, 192, 197, 203, 209, 214, 220, 225, 231, 234, 237, 240, 243, 246, 248, 251, 253, 256, 258, 260, 262, 264, 265, 267, 268, 268, 269, 269, 269, 269, 268, 267, 266};
@@ -230,10 +237,176 @@ public class DrawPicture extends JPanel {
                 g.dispose();
         }
 
+        private void drawNextFrame() {
+                Graphics2D g = nextImage.createGraphics();
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                // Ceiling, beams and rear wall
+                g.setColor(new Color(201, 170, 132));
+                g.fillRect(0, 0, 800, 800);
+                g.setColor(new Color(126, 94, 59));
+                g.fillPolygon(new int[] { 0, 800, 800, 0 }, new int[] { 20, 20, 88, 88 }, 4);
+                g.setColor(new Color(190, 185, 180));
+                g.fillPolygon(new int[] { 0, 800, 800, 0 }, new int[] { 88, 88, 515, 515 }, 4);
+                g.setColor(new Color(137, 109, 74));
+                g.fillPolygon(new int[] { 420, 680, 610, 385 }, new int[] { 88, 88, 266, 266 }, 4);
+                g.setColor(new Color(114, 88, 58));
+                g.fillPolygon(new int[] { 0, 800, 800, 0 }, new int[] { 515, 515, 565, 565 }, 4);
+                g.setColor(new Color(43, 37, 31));
+                gs.bresenhamLine(g, 0, 88, 800, 88);
+                gs.bresenhamLine(g, 0, 515, 800, 515);
+                gs.bresenhamLine(g, 0, 565, 800, 565);
+                gs.bresenhamLine(g, 385, 266, 420, 88);
+                gs.bresenhamLine(g, 610, 266, 680, 88);
+
+                // Lower windows and floor
+                g.setColor(new Color(77, 67, 57));
+                g.fillRect(0, 565, 800, 180);
+                g.setColor(new Color(117, 202, 244));
+                g.fillPolygon(new int[] { 0, 140, 140, 0 }, new int[] { 580, 580, 720, 720 }, 4);
+                g.fillPolygon(new int[] { 170, 400, 400, 170 }, new int[] { 580, 580, 720, 720 }, 4);
+                g.fillPolygon(new int[] { 430, 780, 780, 430 }, new int[] { 580, 580, 720, 720 }, 4);
+                g.setColor(new Color(210, 244, 255));
+                g.fillPolygon(new int[] { 0, 55, 85, 0 }, new int[] { 650, 580, 580, 690 }, 4);
+                g.fillPolygon(new int[] { 170, 225, 255, 170 }, new int[] { 650, 580, 580, 690 }, 4);
+                g.fillPolygon(new int[] { 500, 555, 585, 475 }, new int[] { 720, 650, 650, 720 }, 4);
+                g.setColor(new Color(45, 38, 31));
+                gs.polygon(g, new int[] { 0, 140, 140, 0 }, new int[] { 580, 580, 720, 720 }, 4);
+                gs.polygon(g, new int[] { 170, 400, 400, 170 }, new int[] { 580, 580, 720, 720 }, 4);
+                gs.polygon(g, new int[] { 430, 780, 780, 430 }, new int[] { 580, 580, 720, 720 }, 4);
+                g.setColor(new Color(184, 145, 102));
+                g.fillRect(0, 745, 800, 55);
+                g.setColor(new Color(79, 57, 37));
+                gs.bresenhamLine(g, 0, 745, 800, 745);
+                g.setColor(new Color(130, 99, 67));
+                g.fillPolygon(
+                                new int[] { 250, 285, 330, 380, 430, 480, 525, 550, 525, 480, 430, 380, 330, 285 },
+                                new int[] { 763, 754, 749, 746, 746, 749, 754, 763, 771, 776, 779, 779, 776, 771 }, 14);
+
+                Color skin = new Color(255, 191, 148);
+                Color outline = new Color(30, 24, 20);
+
+                // Hands, ears and raised red sleeves
+                int[] leftArmX = { 260, 224, 181, 145, 126, 134, 176, 230, 286, 330 };
+                int[] leftArmY = { 405, 382, 350, 322, 344, 371, 414, 455, 488, 446 };
+                int[] rightArmX = { 540, 576, 619, 655, 674, 666, 624, 570, 514, 470 };
+                int[] rightArmY = { 405, 382, 350, 322, 344, 371, 414, 455, 488, 446 };
+                int[] leftHandX = { 141, 133, 125, 119, 116, 116, 118, 122, 128, 136, 143, 149, 152, 152, 149, 145 };
+                int[] leftHandY = { 357, 355, 350, 343, 335, 326, 317, 309, 305, 305, 309, 316, 325, 336, 347, 353 };
+                int[] rightHandX = { 659, 667, 675, 681, 684, 684, 682, 678, 672, 664, 657, 651, 648, 648, 651, 655 };
+                int[] rightHandY = { 357, 355, 350, 343, 335, 326, 317, 309, 305, 305, 309, 316, 325, 336, 347, 353 };
+                g.setColor(skin);
+                g.fillPolygon(leftHandX, leftHandY, leftHandX.length);
+                g.fillPolygon(rightHandX, rightHandY, rightHandX.length);
+                g.setColor(new Color(235, 159, 117));
+                g.fillPolygon(new int[] { 120, 125, 133, 142, 148, 145, 137, 128 },
+                                new int[] { 337, 346, 351, 352, 345, 350, 354, 349 }, 8);
+                g.fillPolygon(new int[] { 680, 675, 667, 658, 652, 655, 663, 672 },
+                                new int[] { 337, 346, 351, 352, 345, 350, 354, 349 }, 8);
+                g.setColor(outline);
+                gs.polygon(g, leftHandX, leftHandY, leftHandX.length);
+                gs.polygon(g, rightHandX, rightHandY, rightHandX.length);
+                g.setColor(new Color(232, 34, 47));
+                g.fillPolygon(leftArmX, leftArmY, leftArmX.length);
+                g.fillPolygon(rightArmX, rightArmY, rightArmX.length);
+                g.setColor(new Color(196, 27, 40));
+                g.fillPolygon(new int[] { 126, 145, 181, 224, 260, 286, 274, 230, 180, 145 },
+                                new int[] { 344, 371, 406, 447, 474, 488, 464, 430, 393, 361 }, 10);
+                g.fillPolygon(new int[] { 674, 655, 619, 576, 540, 514, 526, 570, 620, 655 },
+                                new int[] { 344, 371, 406, 447, 474, 488, 464, 430, 393, 361 }, 10);
+                g.setColor(outline);
+                gs.polygon(g, leftArmX, leftArmY, leftArmX.length);
+                gs.polygon(g, rightArmX, rightArmY, rightArmX.length);
+
+                int[] leftEarX = { 250, 226, 208, 194, 194, 207, 231, 258 };
+                int[] leftEarY = { 300, 285, 293, 318, 346, 367, 374, 358 };
+                int[] rightEarX = { 550, 574, 592, 606, 606, 593, 569, 542 };
+                int[] rightEarY = { 300, 285, 293, 318, 346, 367, 374, 358 };
+                g.setColor(skin);
+                g.fillPolygon(leftEarX, leftEarY, leftEarX.length);
+                g.fillPolygon(rightEarX, rightEarY, rightEarX.length);
+                g.setColor(outline);
+                gs.polygon(g, leftEarX, leftEarY, leftEarX.length);
+                gs.polygon(g, rightEarX, rightEarY, rightEarX.length);
+
+                // Large round hair seen from behind
+                int[] hairX = { 400, 366, 333, 302, 276, 254, 238, 228, 222, 220, 222, 228, 238, 254, 276, 302, 333, 366, 400, 434, 467, 498, 524, 546, 562, 572, 578, 580, 578, 572, 562, 546, 524, 498, 467, 434 };
+                int[] hairY = { 174, 175, 181, 191, 207, 227, 251, 278, 307, 337, 366, 393, 415, 431, 442, 449, 453, 455, 456, 455, 453, 449, 442, 431, 415, 393, 366, 337, 307, 278, 251, 227, 207, 191, 181, 175 };
+                g.setColor(new Color(34, 27, 22));
+                g.fillPolygon(hairX, hairY, hairX.length);
+                g.setColor(new Color(48, 38, 30));
+                g.fillPolygon(
+                                new int[] { 258, 282, 315, 353, 395, 437, 477, 512, 540, 554, 545, 520, 485, 443, 398, 353, 312, 276 },
+                                new int[] { 228, 207, 193, 186, 184, 188, 198, 216, 244, 276, 258, 239, 223, 214, 210, 212, 222, 240 }, 18);
+                g.setColor(new Color(24, 19, 16));
+                g.fillPolygon(
+                                new int[] { 228, 238, 260, 296, 340, 390, 440, 486, 524, 552, 544, 516, 476, 430, 380, 332, 290, 254 },
+                                new int[] { 352, 386, 414, 434, 445, 449, 446, 437, 420, 391, 405, 427, 443, 452, 454, 450, 436, 408 }, 18);
+                g.setColor(outline);
+                gs.polygon(g, hairX, hairY, hairX.length);
+
+                // Shirt body behind the shorts
+                int[] shirtX = { 260, 310, 360, 400, 440, 490, 540, 533, 520, 470, 400, 330, 280, 267 };
+                int[] shirtY = { 405, 430, 443, 449, 443, 430, 405, 495, 530, 548, 555, 548, 530, 495 };
+                g.setColor(new Color(232, 34, 47));
+                g.fillPolygon(shirtX, shirtY, shirtX.length);
+                g.setColor(new Color(198, 28, 41));
+                g.fillPolygon(new int[] { 267, 280, 330, 400, 470, 520, 533, 520, 470, 400, 330, 280 },
+                                new int[] { 475, 510, 532, 540, 532, 510, 495, 530, 548, 555, 548, 530 }, 12);
+                g.setColor(outline);
+                gs.polygon(g, shirtX, shirtY, shirtX.length);
+
+                // Trapezoid legs are drawn first so the shorts stay in front.
+                g.setColor(skin);
+                g.fillPolygon(new int[] { 284, 360, 345, 305 }, new int[] { 625, 625, 712, 712 }, 4);
+                g.fillPolygon(new int[] { 440, 516, 495, 455 }, new int[] { 625, 625, 712, 712 }, 4);
+
+                // Yellow shorts
+                int[] shortsX = { 400, 380, 360, 335, 310, 290, 272, 258, 248, 244, 246, 252, 280, 360, 400, 440, 520, 548, 554, 556, 552, 542, 528, 510, 490, 465, 440, 420 };
+                int[] shortsY = { 488, 478, 471, 467, 469, 476, 488, 505, 530, 560, 590, 620, 648, 652, 638, 652, 648, 620, 590, 560, 530, 505, 488, 476, 469, 467, 471, 478 };
+                g.setColor(new Color(255, 235, 68));
+                g.fillPolygon(shortsX, shortsY, shortsX.length);
+                g.setColor(new Color(211, 190, 58));
+                g.fillPolygon(
+                                new int[] { 253, 265, 282, 305, 328, 344, 354, 366, 382, 400, 418, 434, 446, 456, 472, 495, 518, 535, 547, 545, 516, 475, 440, 400, 360, 325, 284, 255 },
+                                new int[] { 604, 611, 616, 615, 604, 591, 582, 596, 606, 611, 606, 596, 582, 591, 604, 615, 616, 611, 604, 630, 644, 651, 646, 632, 646, 651, 644, 630 }, 28);
+                g.setColor(new Color(255, 246, 114));
+                g.fillPolygon(new int[] { 285, 315, 350, 380, 400, 420, 450, 485, 515, 492, 458, 425, 400, 375, 342, 308 },
+                                new int[] { 495, 481, 476, 482, 493, 482, 476, 481, 495, 491, 488, 494, 505, 494, 488, 491 }, 16);
+                g.setColor(outline);
+                gs.polygon(g, shortsX, shortsY, shortsX.length);
+                gs.bresenhamLine(g, 400, 497, 400, 535);
+
+                // White socks and feet
+                g.setColor(Color.WHITE);
+                int[] sockLX = { 304, 313, 324, 336, 347, 349, 348, 346, 350, 354, 353, 348, 340, 329, 316, 304, 296, 292, 293, 298 };
+                int[] sockLY = { 707, 709, 710, 710, 708, 716, 726, 736, 742, 748, 753, 757, 760, 761, 761, 759, 755, 749, 742, 733 };
+                int[] sockRX = { 496, 487, 476, 464, 453, 451, 452, 454, 450, 446, 447, 452, 460, 471, 484, 496, 504, 508, 507, 502 };
+                int[] sockRY = { 707, 709, 710, 710, 708, 716, 726, 736, 742, 748, 753, 757, 760, 761, 761, 759, 755, 749, 742, 733 };
+                g.fillPolygon(sockLX, sockLY, sockLX.length);
+                g.fillPolygon(sockRX, sockRY, sockRX.length);
+                g.setColor(outline);
+                gs.polygon(g, sockLX, sockLY, sockLX.length);
+                gs.polygon(g, sockRX, sockRY, sockRX.length);
+
+                // Soap bubbles
+                g.setColor(new Color(176, 226, 250));
+                int[] bubbleX = { 35, 22, 18, 25, 43, 70, 95, 110, 107, 92, 65, 44 };
+                int[] bubbleY = { 110, 95, 72, 55, 47, 51, 66, 90, 116, 137, 143, 132 };
+                g.fillPolygon(bubbleX, bubbleY, bubbleX.length);
+                g.fillPolygon(new int[] { 625, 638, 650, 646, 631, 616, 612 }, new int[] { 38, 22, 29, 49, 61, 57, 45 }, 7);
+                g.fillPolygon(new int[] { 730, 748, 763, 760, 744, 725, 716 }, new int[] { 368, 342, 350, 380, 406, 414, 397 }, 7);
+                g.setColor(Color.WHITE);
+                gs.polygon(g, bubbleX, bubbleY, bubbleX.length);
+                gs.polygon(g, new int[] { 625, 638, 650, 646, 631, 616, 612 }, new int[] { 38, 22, 29, 49, 61, 57, 45 }, 7);
+                gs.polygon(g, new int[] { 730, 748, 763, 760, 744, 725, 716 }, new int[] { 368, 342, 350, 380, 406, 414, 397 }, 7);
+                g.dispose();
+        }
+
         @Override
         protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
+                g.drawImage(frameNumber == 0 ? image : nextImage, 0, 0, getWidth(), getHeight(), null);
         }
 
         public BufferedImage getImage() {
