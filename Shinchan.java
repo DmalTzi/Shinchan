@@ -7,6 +7,7 @@ public class Shinchan extends JPanel implements Runnable {
     private static final int HEIGHT = 800;
     private static final double ORIGINAL_SCALE = 4.0 / 3.0;
     private static final int FRAME_DURATION = 1000;
+    private static final int LOOP_FRAME_DURATION = 500;
 
     private final GraphicsSwing gs = new GraphicsSwing();
     private final BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
@@ -669,7 +670,8 @@ public class Shinchan extends JPanel implements Runnable {
             lastTime = currentTime;
             elapsedAccumulator += elapsedTime;
             boolean changed = false;
-            while (elapsedAccumulator >= FRAME_DURATION) {
+            int currentFrameDuration = loop ? LOOP_FRAME_DURATION : FRAME_DURATION;
+            while (elapsedAccumulator >= currentFrameDuration) {
                 System.out.println("Frame index: " + frameIndex);
                 System.out.println("Loop: " + loop);
                 System.out.println("Check Loop: " + (frameIndex >= 5 && !loop));
@@ -685,7 +687,8 @@ public class Shinchan extends JPanel implements Runnable {
                 if (frameIndex >= 5 && !loop) {
                     loop = true;
                 }
-                elapsedAccumulator -= FRAME_DURATION;
+                elapsedAccumulator -= currentFrameDuration;
+                currentFrameDuration = loop ? LOOP_FRAME_DURATION : FRAME_DURATION;
                 changed = true;
             }
             if (changed) {
